@@ -1,0 +1,23 @@
+{
+  "check": "Reusable module vs previously recorded NPU outputs",
+  "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "input_ids_sha256": "7235931277ece49083331fbae63d52a9d80bdc91d3c4dcc2d84ae6bb8bf5989a",
+  "batch_size": 1,
+  "sequence_length": 64,
+  "cpu_fallback": false,
+  "cpu_reference_acceptance": "unresolved",
+  "results": [
+    {
+      "mode": "Eager",
+      "finite": true,
+      "exact_match_to_previous_output": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "mode": "Compile",
+      "finite": true,
+      "exact_match_to_previous_output": true,
+      "max_abs_diff": 0.0
+    }
+  ]
+}

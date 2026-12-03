@@ -80,3 +80,57 @@ CPU mask preparation must be documented in any future timing protocol.
 
 ChatGPT assisted with code drafting, debugging and workflow guidance.
 Aitegin executed the experiments and collected the results.
+
+## Benchmark update: December 3, 2026
+
+GPT-2 warm inference benchmarking is now complete for batch size 1
+and sequence length 64.
+
+### Measurement method
+
+- Pretrained GPT-2 at the pinned model revision.
+- Same five fixed, unpadded inputs for both modes.
+- BF16 precision; CPU fallback disabled.
+- Compile mode: default, fullgraph=True, dynamic=False.
+- Three timing rounds per input in one process.
+- Each mode/round: 10 untimed warm-ups and 50 timed calls.
+- Alternate which mode runs first.
+- 1,500 individual timings: 750 Eager and 750 Compile.
+- Timing includes full-forward execution and BF16 output transfer to CPU.
+- Model loading, compilation, warm-up and input transfer are excluded.
+- KV cache is disabled.
+
+### Results
+
+| Input | Eager mean (ms) | Compile mean (ms) | Speedup |
+|---|---:|---:|---:|
+| original_diagnostic | 33.099 | 2.940 | 11.259x |
+| campus | 32.883 | 2.976 | 11.049x |
+| travel | 32.599 | 2.851 | 11.436x |
+| cooking | 32.502 | 2.853 | 11.391x |
+| science | 32.550 | 2.866 | 11.358x |
+
+Across all timings, Eager averaged 32.727 ms and Compile averaged
+2.897 ms, giving approximately 11.30x speedup.
+
+### Numerical diagnostics and limitations
+
+- Full-logit allclose remains false at rtol=0.01 and atol=0.01.
+- Exact top-1 agreement with CPU BF16: Eager 294/320 positions;
+  Compile 300/320 positions.
+- Both modes select tokens within one BF16 step of the CPU BF16
+  reference's best logit at all 320 positions.
+- Final-position predictions agree with CPU BF16 for all five inputs.
+- The BF16 logit-gap measure is an additional diagnostic;
+  no overall numerical acceptance pass is assigned.
+- These results measure fixed-length forward inference.
+- Timing rounds share one process and compiler cache.
+- Effective PE configuration was not queried.
+
+Detailed timings and diagnostics:
+[Benchmark JSON](../../results/2026-12-03/gpt2_benchmark_20261203T021413Z.json)
+
+Run in the provided Furiosa NPU environment from the repository root:
+
+    python -u experiments/gpt2/benchmark_gpt2_json.py --warmup 10 --runs 50 --repeats 3
+

@@ -1,0 +1,16 @@
+Checking reusable module: Eager...
+{
+  "mode": "Eager",
+  "finite": true,
+  "exact_match_to_previous_output": true,
+  "max_abs_diff": 0.0
+}
+Checking reusable module: Compile...
+{
+  "mode": "Compile",
+  "finite": true,
+  "exact_match_to_previous_output": true,
+  "max_abs_diff": 0.0
+}
+SUCCESS: reusable module preserves previous Eager and Compile outputs.
+CPU/NPU numerical acceptance remains unresolved.

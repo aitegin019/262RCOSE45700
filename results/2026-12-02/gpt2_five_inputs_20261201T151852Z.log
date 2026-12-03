@@ -1,0 +1,54 @@
+Loading fixed pretrained weights...
+
+INPUT: original_diagnostic
+CPU_BF16_vs_FP32: close=False, KL=0.007440, TV=0.030119, top1=0.937500
+Running NPU Eager...
+Eager_vs_CPU_BF16: close=False, KL=0.009253, TV=0.031445, top1=0.968750
+Eager_vs_FP32: close=False, KL=0.007938, TV=0.030692, top1=0.953125
+Running NPU Compile...
+Compile_vs_CPU_BF16: close=False, KL=0.008149, TV=0.030053, top1=0.968750
+Compile_vs_FP32: close=False, KL=0.007077, TV=0.029386, top1=0.921875
+Compile_vs_Eager: close=False, KL=0.009444, TV=0.030709, top1=0.968750
+
+INPUT: campus
+CPU_BF16_vs_FP32: close=False, KL=0.014996, TV=0.056442, top1=0.937500
+Running NPU Eager...
+Eager_vs_CPU_BF16: close=False, KL=0.016180, TV=0.055363, top1=0.953125
+Eager_vs_FP32: close=False, KL=0.013116, TV=0.051844, top1=0.921875
+Running NPU Compile...
+Compile_vs_CPU_BF16: close=False, KL=0.016242, TV=0.056097, top1=0.953125
+Compile_vs_FP32: close=False, KL=0.011991, TV=0.051414, top1=0.921875
+Compile_vs_Eager: close=False, KL=0.014595, TV=0.052220, top1=0.906250
+
+INPUT: travel
+CPU_BF16_vs_FP32: close=False, KL=0.010151, TV=0.048057, top1=0.937500
+Running NPU Eager...
+Eager_vs_CPU_BF16: close=False, KL=0.013478, TV=0.053455, top1=0.890625
+Eager_vs_FP32: close=False, KL=0.010631, TV=0.050094, top1=0.890625
+Running NPU Compile...
+Compile_vs_CPU_BF16: close=False, KL=0.013948, TV=0.058310, top1=0.906250
+Compile_vs_FP32: close=False, KL=0.009730, TV=0.046770, top1=0.906250
+Compile_vs_Eager: close=False, KL=0.011770, TV=0.045967, top1=0.984375
+
+INPUT: cooking
+CPU_BF16_vs_FP32: close=False, KL=0.009459, TV=0.045578, top1=0.906250
+Running NPU Eager...
+Eager_vs_CPU_BF16: close=False, KL=0.012550, TV=0.050302, top1=0.890625
+Eager_vs_FP32: close=False, KL=0.009607, TV=0.044919, top1=0.906250
+Running NPU Compile...
+Compile_vs_CPU_BF16: close=False, KL=0.009519, TV=0.039657, top1=0.937500
+Compile_vs_FP32: close=False, KL=0.010325, TV=0.047471, top1=0.921875
+Compile_vs_Eager: close=False, KL=0.011244, TV=0.045182, top1=0.937500
+
+INPUT: science
+CPU_BF16_vs_FP32: close=False, KL=0.011619, TV=0.048143, top1=0.968750
+Running NPU Eager...
+Eager_vs_CPU_BF16: close=False, KL=0.014624, TV=0.051868, top1=0.890625
+Eager_vs_FP32: close=False, KL=0.013520, TV=0.052742, top1=0.875000
+Running NPU Compile...
+Compile_vs_CPU_BF16: close=False, KL=0.013303, TV=0.049252, top1=0.921875
+Compile_vs_FP32: close=False, KL=0.012051, TV=0.049510, top1=0.921875
+Compile_vs_Eager: close=False, KL=0.012856, TV=0.046141, top1=0.906250
+
+Saved all five input diagnostics to gpt2_five_inputs_20261201T151852Z.json
+No overall correctness pass assigned.
